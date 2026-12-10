@@ -24,6 +24,30 @@
           "value": "该生成函数的权重及卡塔兰级数的逆幂指数随求和指标呈二次变化。这组同余用卡塔兰数刻画所有系数模二和模三的余数，并给出三次幂代换恒等式。"
         }
       },
+      "review": {
+        "boundary_cases": "NAME and OFFSET start at degree zero. The PARI loop includes both endpoints. At n = 0 and n = 1 the shifted Raney term is zero, the first quotient is one, and (4) covers both cases. In (5) the first allowed index is one.",
+        "correspondence": {
+          "conclusion": "Prove the conjunction in the displayed direction, retaining both successive modulo-three equalities in (2), the modulo-two series equality in (3), and the three stated integer coefficient congruences.",
+          "correspondence": "PowerSeries.mk reconstructs the infinite integral series from coeffA. The coefficient maps to ZMod 3 or ZMod 2 interpret the series congruences, subst applies the cubic monomial, and Int.ModEq interprets the integer congruences.",
+          "definitions": "The Catalan series is the integral coefficient series of A000108 and has unit constant term. The integer coefficient a(n) is extracted from the weighted sum of inverse Catalan powers, using the finite range from m = 0 through m = n.",
+          "hypotheses": "All indices are natural. In (4) and (6) every natural n is covered. In (5) only n at least one is covered. Divisions in the summands and in (4) use exact integer quotients, and the entire second term of (4) is zero below degree two. The three series equalities require no additional index or variable hypotheses.",
+          "reviewer": "site-review-yx34p2wRc6Oyq7qOIVE7GQGdytBhD3S79YrQRQ9IaoM",
+          "scope": "The numbered conjunction is the registered conjecture. The pre-list odd-support sentence is a separately recorded related question. The pre-list cubic congruence and the repeated EXAMPLE congruences duplicate numbered claims. Hanna receives source credit and the pinned TrureTuring declaration receives the separate proof citation.",
+          "source_statement": "Read Paul D. Hanna’s OEIS A352700 NAME, OFFSET, COMMENTS and Conjectures (1)–(6), EXAMPLE and PARI PROG. The frozen README reproduces the six numbered obligations and records the definitions and edge convention needed to interpret them."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses its Catalan series, formal power series operations and modular rings. It contains the sequence and Raney definitions. The separately pinned TrureTuring result is proof evidence and is absent from the target imports.",
+        "domains": "The source’s ordinary generating functions are formal series over the integers before reduction. The indices m and n and the binomial quotients are natural, and subtraction in the coefficient statement (5) is in the integers.",
+        "evidence": {
+          "audit_sha256": "3c56a6c29b44c04436606d1092c6d94b474777527c3065f60ee381a3aca7a616",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3d21ae5883cab760d83811e697a8a0aa61da6438cf6ba676825f68db09397031"
+        },
+        "nonvacuity": "The Catalan series has constant coefficient one, so the inverse used to define A exists. Each requested coefficient uses a nonempty finite sum. The EXAMPLE begins with a(0) = a(1) = 1 and a(2) = 12, fixing the index conventions.",
+        "preparer": "site-publication-a2afea595d58e436fb11f88540b97d31ea72c71f",
+        "reviewer": "site-review-yx34p2wRc6Oyq7qOIVE7GQGdytBhD3S79YrQRQ9IaoM",
+        "source_sha256": "ccc82bd4671751f1c9e47b54d7c58aea6254ee95747d6791689767c59cee817b",
+        "target_digest": "c039a7c50460c58e620167121fd42df75e3846358bb99df01bc0eac563309f6e"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "a2afea595d58e436fb11f88540b97d31ea72c71f",
         "sha256": "ccc82bd4671751f1c9e47b54d7c58aea6254ee95747d6791689767c59cee817b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c039a7c50460c58e620167121fd42df75e3846358bb99df01bc0eac563309f6e"
     }
   }
