@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-index Catalan number is one. Its constant term specifies the Catalan branch and makes the multiplicative inverse well-defined.",
+      "clause": "catalan-definition",
+      "conclusion": "The target maps Mathlib’s natural Catalan series to the integers and takes its multiplicative formal inverse with specified constant term one.",
+      "definitions": "OEIS A000108 has coefficients binomial(2n,n)/(n+1). The constant-one branch of the Catalan equation is the series that Mathlib supplies.",
+      "dependencies": "The Lean fragment uses PowerSeries.catalanSeries, Nat.castRingHom and PowerSeries.invOfUnit. The OEIS NAME and COMMENTS identify the series.",
+      "hypotheses": "The series has constant coefficient one and is formed over the integers. Inversion uses this unit, independently of any congruence.",
+      "nonvacuity": "The EXAMPLE explicitly starts the Catalan series with 1, 1, 2, 5, agreeing with this interpretation before any reduction.",
+      "quantifiers": "The Catalan coefficient convention is defined for every natural index n, and the formal series uses all such indices.",
+      "scope_and_credit": "The Catalan object is standard and is cited via A000108 in Hanna’s entry. This row checks the source object used by the conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint m = n contributes a constant coefficient of the inverse power. For degree zero only m = 0 contributes, with weight one.",
+      "clause": "a352700-definition",
+      "conclusion": "The calculated integer coeffA n is the coefficient of x to degree n in A. PowerSeries.mk then gives the formal series with these coefficients.",
+      "definitions": "The weight is the indicated binomial divided by 2m+1, and the coefficient of the inverse Catalan power uses the index n-m and exponent m(2m+1)+1.",
+      "dependencies": "OEIS NAME gives the binomial and exponent. PARI PROG uses the same inclusive truncation, and the fixed upstream weight_dvd records exact divisibility.",
+      "hypotheses": "The weight quotient is exact and computed in the naturals before the integer cast. The constant-one Catalan series permits all stated inverse powers.",
+      "nonvacuity": "The sum at each degree is finite, and the original EXAMPLE supplies nontrivial positive-degree coefficients as well as the constant coefficient.",
+      "quantifiers": "The formal sum runs over natural m. For each natural degree n the target ranges over precisely m = 0 through m = n.",
+      "scope_and_credit": "This is Hanna’s A352700 generating series and coefficients, with a renamed bound summation index. It supplies all numbered A-series and a(n) claims.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero term is included. Substitution at X cubed has support only in degrees divisible by three, including zero.",
+      "clause": "conjecture-1",
+      "conclusion": "The left cubed series equals the original reduced series evaluated at the cubic monomial, matching both arguments and the modulus.",
+      "definitions": "seriesMod 3 reduces the A352700 series coefficientwise. Its cube is the cube of the whole series, and substitution sends X to X cubed.",
+      "dependencies": "PowerSeries.map defines the reduction and PowerSeries.subst defines the right side. The comparison with the Catalan series is background.",
+      "hypotheses": "The coefficients are reduced modulo three and the monomial X cubed has constant coefficient zero, so the formal substitution is defined.",
+      "nonvacuity": "This is an equality of defined formal series in characteristic three, with no antecedent restricting its coefficients.",
+      "quantifiers": "An equality of complete power series quantifies over every coefficient, including degree zero, through series equality.",
+      "scope_and_credit": "Hanna’s numbered (1) is also stated before the list and illustrated in EXAMPLE. The cubic comparison there does not add an A352700 obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the middle correction starts in degree two and the linear expression has constant coefficient two times one minus one.",
+      "clause": "conjecture-2",
+      "conclusion": "A nested conjunction asserts A equals the middle expression and the middle expression equals (2-X)C-1, preserving both links of the chain.",
+      "definitions": "The three expressions are the reduced A series, the reduced Catalan series plus X squared times its cube, and the reduced linear Catalan expression.",
+      "dependencies": "The target relies on both coefficientwise reductions and ordinary formal multiplication, addition and subtraction in the residue ring.",
+      "hypotheses": "All expressions are in PowerSeries over ZMod 3, where subtraction and the numeric constants have the intended residue-ring meaning.",
+      "nonvacuity": "Both equalities are unconditional and use specified formal series. EXAMPLE explicitly gives the first several coefficients of the middle expression.",
+      "quantifiers": "The two successive equalities are both equalities of complete series and thus assert equality of coefficients in all natural degrees.",
+      "scope_and_credit": "Both links belong to Hanna’s numbered (2). EXAMPLE repeats the first link, while the downstream coefficient forms are also retained separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is compared, so the first terms at index zero remain part of the assertion.",
+      "clause": "conjecture-3",
+      "conclusion": "The target equates the A and Catalan reductions in PowerSeries over ZMod 2, which is the requested coefficientwise congruence.",
+      "definitions": "seriesMod 2 and catalanMod 2 are coefficientwise reductions of the integral A and C series, respectively.",
+      "dependencies": "The equality uses the integer coefficient ring map into ZMod 2. Power series equality accounts for all coefficients at once.",
+      "hypotheses": "The modulus is two and the comparison is formal. The source poses no convergence or real-variable hypothesis.",
+      "nonvacuity": "A and C are concrete, defined series with constant coefficient one, and the equality has no antecedent.",
+      "quantifiers": "The equality is of complete formal series and imposes no upper or lower degree restriction beyond natural degrees.",
+      "scope_and_credit": "This is Hanna’s numbered (3), the series form of (6). Both source clauses are kept as conjuncts even with that relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term has denominator one at n = 0 and three at n = 1, with quotient one in both cases. The shifted term is zero in both cases.",
+      "clause": "conjecture-4",
+      "conclusion": "Int.ModEq 3 compares coeffA n to the two-term sum. The full numerator factor of three stays inside the division by 2n-1.",
+      "definitions": "The right side is the integer-cast sum of the Catalan binomial quotient and the shifted Raney term, which is computed by raneyTerm.",
+      "dependencies": "Nat.choose, natural division, Int.ModEq and raneyTerm interpret the formula over integers before comparison. The archive records quotient exactness.",
+      "hypotheses": "The binomial quotients are evaluated as exact integers before reduction. The second quotient uses its separate zero convention for n below two.",
+      "nonvacuity": "The quantifier includes degrees zero and one, where EXAMPLE gives coefficient one, and all degrees where the shifted contribution can be nonzero.",
+      "quantifiers": "The quantifier ranges over every natural n, beginning at zero, and has no positive-index or invertibility antecedent.",
+      "scope_and_credit": "This is Hanna’s numbered (4) in COMMENTS with the boundary interpretation supported by the EXAMPLE expansion of the middle series in (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branch avoids subtracting two from n below two. At n = 2 the binomial is choose(3,0), and the shifted term first contributes one.",
+      "clause": "conjecture-4-raney-boundary",
+      "conclusion": "The Lean if-then-else gives zero before the shift and the exact quotient thereafter, as intended for the second term of (4).",
+      "definitions": "raneyTerm forms the entire shifted binomial quotient with numerator 3 times the binomial and denominator 2n-1.",
+      "dependencies": "The interpretation follows from the shift X squared in the OEIS EXAMPLE. The pinned upstream Raney lemma uses the same explicit guard and exact quotient.",
+      "hypotheses": "Below n = 2 no binomial or denominator evaluation is used to interpret the shifted term. In the other branch the denominator is positive and divides the numerator.",
+      "nonvacuity": "All three small indices 0, 1 and 2 belong to (4). The EXAMPLE of C plus X squared times its cube distinguishes the cases.",
+      "quantifiers": "The case split covers every natural n. The zero branch is for n = 0 and n = 1, and the quotient branch starts at n = 2.",
+      "scope_and_credit": "This is a boundary convention for Hanna’s numbered (4) supported by OEIS EXAMPLE, not an additional numbered conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index is n = 1 and then n-1 is zero. The formula has no asserted case at n = 0, as in the source.",
+      "clause": "conjecture-5",
+      "conclusion": "Int.ModEq 3 compares a(n) with twice the nth Catalan number minus the preceding Catalan number, preserving subtraction order.",
+      "definitions": "coeffA is the integral coefficient function, and the right side uses A000108 at indices n and n-1 with the original coefficient two.",
+      "dependencies": "The target uses Mathlib catalan, integer casts and Int.ModEq. The expression corresponds to the positive-degree part of the linear series in (2).",
+      "hypotheses": "The lower bound makes n-1 an ordinary predecessor. Both Catalan values are cast to the integers before the signed difference is formed.",
+      "nonvacuity": "The domain is all positive naturals and contains n = 1, where the two Catalan entries are defined and EXAMPLE gives a(1) = 1.",
+      "quantifiers": "The Lean statement quantifies over naturals with premise 1 ≤ n, exactly the original restriction to positive indices.",
+      "scope_and_credit": "This is Hanna’s numbered (5), stated for all positive natural indices with the OEIS comparison series A000108.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 both values in EXAMPLE are one. There is no positive-index restriction or shift of the Catalan index.",
+      "clause": "conjecture-6",
+      "conclusion": "Int.ModEq 2 states that a(n) and C_n have the same residue for the same index, exactly matching the coefficient congruence.",
+      "definitions": "The two compared integers are coeffA n and the cast of the nth Catalan number from the sequence A000108.",
+      "dependencies": "Mathlib catalan supplies the comparison value and Int.ModEq supplies integer congruence, corresponding to coefficient extraction from (3).",
+      "hypotheses": "The modulus is two and no support assumption is placed on the indices. The comparison is between defined integers.",
+      "nonvacuity": "Every natural degree participates. Concrete initial coefficients include a(0) = 1 and a(2) = 12, illustrating the all-index comparison.",
+      "quantifiers": "The target quantifies over every natural index n, with no extra premise and with n = 0 included.",
+      "scope_and_credit": "This is Hanna’s numbered (6). It is the coefficient form of (3), and the separate restriction on the positions of odd terms lies beyond this row.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d21ae5883cab760d83811e697a8a0aa61da6438cf6ba676825f68db09397031",
+  "repository": "lean4human/L4H-20261210-111616-9314-HannaA352700CatalanCongruences",
+  "reviewer_operation": "site-review-yx34p2wRc6Oyq7qOIVE7GQGdytBhD3S79YrQRQ9IaoM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README asks for all six numbered conjectures from A352700 COMMENTS. Each numbered clause matches a distinct conjunct of the frozen target, with both equalities of (2) retained. NAME, OFFSET, EXAMPLE and PARI PROG fix the generating functions, the index origin, and the finite coefficient sum. EXAMPLE fixes the zero branch for the entire second term of (4). The cubic and middle-series repetitions add no obligation. The unnumbered odd-support remark immediately before the list is recorded as a separate one-direction question, outside this numbered conjunction.",
+  "source_digest": "ccc82bd4671751f1c9e47b54d7c58aea6254ee95747d6791689767c59cee817b",
+  "target_id": "proposition"
+}

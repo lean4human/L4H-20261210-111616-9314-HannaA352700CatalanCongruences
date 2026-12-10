@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C_n=\\frac{1}{n+1}\\binom{2n}{n}$ be the $n$th Catalan number and $C(x)=\\sum_{n\\ge0}C_nx^n\\in\\mathbb{Z}[[x]]$. Thus $C(0)=1$ and $C(x)=1+xC(x)^2$.",
+      "id": "catalan-definition",
+      "lean_fragment": "noncomputable def HannaA352700.catalanZ : PowerSeries ℤ :=\n  PowerSeries.catalanSeries.map (Nat.castRingHom ℤ)\n\nnoncomputable def HannaA352700.catalanInvZ : PowerSeries ℤ :=\n  PowerSeries.invOfUnit HannaA352700.catalanZ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=\\sum_{m\\ge0}\\frac{\\binom{(m+1)(2m+1)}{m}}{2m+1}\\,\\frac{x^m}{C(x)^{m(2m+1)+1}},\\qquad a(n)=[x^n]A(x).$$\nThe weights in this sum are exact integer quotients. Since $C(0)=1$, its inverse exists in $\\mathbb{Z}[[x]]$, and only $0\\le m\\le n$ contribute to $a(n)$.",
+      "id": "a352700-definition",
+      "lean_fragment": "def HannaA352700.weight (m : ℕ) : ℕ :=\n  Nat.choose ((m + 1) * (2 * m + 1)) m / (2 * m + 1)\n\nnoncomputable def HannaA352700.catalanZ : PowerSeries ℤ :=\n  PowerSeries.catalanSeries.map (Nat.castRingHom ℤ)\n\nnoncomputable def HannaA352700.catalanInvZ : PowerSeries ℤ :=\n  PowerSeries.invOfUnit HannaA352700.catalanZ 1\n\nnoncomputable def HannaA352700.coeffA (n : ℕ) : ℤ :=\n  ∑ m ∈ range (n + 1),\n    (HannaA352700.weight m : ℤ) *\n      coeff (n - m) (HannaA352700.catalanInvZ ^ (m * (2 * m + 1) + 1))\n\nnoncomputable def HannaA352700.seriesA : PowerSeries ℤ :=\n  PowerSeries.mk HannaA352700.coeffA",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(1) $A(x)^3\\equiv A(x^3)\\pmod{3}$.",
+      "id": "conjecture-1",
+      "lean_fragment": "  (HannaA352700.seriesMod 3 ^ 3 = (HannaA352700.seriesMod 3).subst (X ^ 3)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(2) $A(x)\\equiv C(x)+x^2C(x)^3\\equiv (2-x)C(x)-1\\pmod{3}$.",
+      "id": "conjecture-2",
+      "lean_fragment": "  (HannaA352700.seriesMod 3 = HannaA352700.catalanMod 3 + X ^ 2 * HannaA352700.catalanMod 3 ^ 3 ∧\n    HannaA352700.catalanMod 3 + X ^ 2 * HannaA352700.catalanMod 3 ^ 3 =\n      (2 - X) * HannaA352700.catalanMod 3 - 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(3) $A(x)\\equiv C(x)\\pmod{2}$.",
+      "id": "conjecture-3",
+      "lean_fragment": "  (HannaA352700.seriesMod 2 = HannaA352700.catalanMod 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(4) For every $n\\ge0$,\n$$a(n)\\equiv\\frac{\\binom{2n+1}{n}}{2n+1}+\\frac{3\\binom{2n-1}{n-2}}{2n-1}\\pmod{3}.$$",
+      "id": "conjecture-4",
+      "lean_fragment": "  (∀ n : ℕ, Int.ModEq 3 (HannaA352700.coeffA n)\n    (((Nat.choose (2 * n + 1) n / (2 * n + 1) : ℕ) : ℤ) + (HannaA352700.raneyTerm n : ℤ))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In (4) the entire term with $\\binom{2n-1}{n-2}$ is defined to be zero for $n<2$, as in the coefficient expansion in the OEIS EXAMPLE, and for $n\\ge2$ the quotient is exact.",
+      "id": "conjecture-4-raney-boundary",
+      "lean_fragment": "def HannaA352700.raneyTerm (n : ℕ) : ℕ :=\n  if n < 2 then 0 else (3 * Nat.choose (2 * n - 1) (n - 2)) / (2 * n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(5) For every $n\\ge1$, $a(n)\\equiv2C_n-C_{n-1}\\pmod{3}$.",
+      "id": "conjecture-5",
+      "lean_fragment": "  (∀ n : ℕ, 1 ≤ n → Int.ModEq 3 (HannaA352700.coeffA n)\n    (2 * (catalan n : ℤ) - (catalan (n - 1) : ℤ))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(6) For every $n\\ge0$, $a(n)\\equiv C_n\\pmod{2}$.",
+      "id": "conjecture-6",
+      "lean_fragment": "  (∀ n : ℕ, Int.ModEq 2 (HannaA352700.coeffA n) (catalan n : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a2afea595d58e436fb11f88540b97d31ea72c71f",
+  "reading": {
+    "en": {
+      "contribution": "The fixed target states the six original numbered congruences as a single conjunction. It makes the degree-by-degree finite definition and the zero convention for the shifted Raney term explicit, records both links of the second series congruence, and preserves the signed integer difference in the fifth.",
+      "credit": "Paul D. Hanna posed the six numbered conjectures in OEIS A352700 in 2022. The pinned TrureTuring theorem HannaA352700CatalanCongruences.result proves that conjunction. The separate odd-position remark has its own source location and falls outside the cited claim.",
+      "motivation": "The generating series mixes inverse Catalan powers with binomial weights. The inverse exponent and the upper argument of the binomial both grow quadratically with the summation index. Hanna asks for the resulting identities in characteristics two and three and for their coefficient forms at every specified index.",
+      "statement": "Prove all six numbered congruences conjectured in OEIS A352700.\n\n(1) $A(x)^3\\equiv A(x^3)\\pmod{3}$.\n\n(2) $A(x)\\equiv C(x)+x^2C(x)^3\\equiv (2-x)C(x)-1\\pmod{3}$.\n\n(3) $A(x)\\equiv C(x)\\pmod{2}$.\n\n(4) For every $n\\ge0$,\n$$a(n)\\equiv\\frac{\\binom{2n+1}{n}}{2n+1}+\\frac{3\\binom{2n-1}{n-2}}{2n-1}\\pmod{3}.$$\n\n(5) For every $n\\ge1$, $a(n)\\equiv2C_n-C_{n-1}\\pmod{3}$.\n\n(6) For every $n\\ge0$, $a(n)\\equiv C_n\\pmod{2}$.",
+      "title": "Hanna's OEIS A352700 Catalan power-series and coefficient congruences"
+    },
+    "zh": {
+      "contribution": "冻结目标合取六条编号猜想，明确指定逐次数的有限求和、第 (4) 条移位 Raney 项的低次取零约定、第 (2) 条的两道等式，以及第 (5) 条在整数中的有符号减法。",
+      "credit": "Paul D. Hanna 于 2022 年在 OEIS A352700 提出这六条编号猜想。固定提交中的 TrureTuring 声明 HannaA352700CatalanCongruences.result 证明该合取。紧邻的奇数项位置猜想另有原文坐标，超出该声明的范围。",
+      "motivation": "原条目的生成函数用二项式商加权求和。卡塔兰级数的逆幂指数与二项式系数的上指标都随求和指标二次增长。Hanna 提出模二和模三的级数同余，并给出涵盖指定范围内每个指标的系数同余猜想。",
+      "statement": "证明 OEIS A352700 中提出的全部六条编号同余猜想。\n\n(1) $A(x)^3\\equiv A(x^3)\\pmod{3}$.\n\n(2) $A(x)\\equiv C(x)+x^2C(x)^3\\equiv (2-x)C(x)-1\\pmod{3}$.\n\n(3) $A(x)\\equiv C(x)\\pmod{2}$.\n\n(4) 对每个 $n\\ge0$，\n$$a(n)\\equiv\\frac{\\binom{2n+1}{n}}{2n+1}+\\frac{3\\binom{2n-1}{n-2}}{2n-1}\\pmod{3}.$$\n\n(5) 对每个 $n\\ge1$， $a(n)\\equiv2C_n-C_{n-1}\\pmod{3}$.\n\n(6) 对每个 $n\\ge0$， $a(n)\\equiv C_n\\pmod{2}$.",
+      "title": "Hanna 的 OEIS A352700 卡塔兰幂级数与系数同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111616-9314-HannaA352700CatalanCongruences",
+  "review_scope": {
+    "boundary_cases": "NAME and OFFSET start at degree zero. The PARI loop includes both endpoints. At n = 0 and n = 1 the shifted Raney term is zero, the first quotient is one, and (4) covers both cases. In (5) the first allowed index is one.",
+    "correspondence": {
+      "conclusion": "Prove the conjunction in the displayed direction, retaining both successive modulo-three equalities in (2), the modulo-two series equality in (3), and the three stated integer coefficient congruences.",
+      "correspondence": "PowerSeries.mk reconstructs the infinite integral series from coeffA. The coefficient maps to ZMod 3 or ZMod 2 interpret the series congruences, subst applies the cubic monomial, and Int.ModEq interprets the integer congruences.",
+      "definitions": "The Catalan series is the integral coefficient series of A000108 and has unit constant term. The integer coefficient a(n) is extracted from the weighted sum of inverse Catalan powers, using the finite range from m = 0 through m = n.",
+      "hypotheses": "All indices are natural. In (4) and (6) every natural n is covered. In (5) only n at least one is covered. Divisions in the summands and in (4) use exact integer quotients, and the entire second term of (4) is zero below degree two. The three series equalities require no additional index or variable hypotheses.",
+      "reviewer": "site-review-yx34p2wRc6Oyq7qOIVE7GQGdytBhD3S79YrQRQ9IaoM",
+      "scope": "The numbered conjunction is the registered conjecture. The pre-list odd-support sentence is a separately recorded related question. The pre-list cubic congruence and the repeated EXAMPLE congruences duplicate numbered claims. Hanna receives source credit and the pinned TrureTuring declaration receives the separate proof citation.",
+      "source_statement": "Read Paul D. Hanna’s OEIS A352700 NAME, OFFSET, COMMENTS and Conjectures (1)–(6), EXAMPLE and PARI PROG. The frozen README reproduces the six numbered obligations and records the definitions and edge convention needed to interpret them."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses its Catalan series, formal power series operations and modular rings. It contains the sequence and Raney definitions. The separately pinned TrureTuring result is proof evidence and is absent from the target imports.",
+    "domains": "The source’s ordinary generating functions are formal series over the integers before reduction. The indices m and n and the binomial quotients are natural, and subtraction in the coefficient statement (5) is in the integers.",
+    "nonvacuity": "The Catalan series has constant coefficient one, so the inverse used to define A exists. Each requested coefficient uses a nonempty finite sum. The EXAMPLE begins with a(0) = a(1) = 1 and a(2) = 12, fixing the index conventions.",
+    "preparer": "site-publication-a2afea595d58e436fb11f88540b97d31ea72c71f",
+    "reviewer": "site-review-yx34p2wRc6Oyq7qOIVE7GQGdytBhD3S79YrQRQ9IaoM",
+    "source_sha256": "ccc82bd4671751f1c9e47b54d7c58aea6254ee95747d6791689767c59cee817b",
+    "target_digest": "c039a7c50460c58e620167121fd42df75e3846358bb99df01bc0eac563309f6e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A352700, revision #7 (31 March 2022) as identified by the archive, COMMENTS, Conjectures (1)–(6). NAME and OFFSET define the sequence, EXAMPLE and PARI PROG specify coefficients and the low-degree convention in (4).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the six numbered conjectures in OEIS A352700 in 2022. The fixed TrureTuring theorem result establishes their full conjunction over the integer-generated series, for every specified index. The separate odd-position remark is outside that theorem’s registered claim.",
+    "revision": "a2afea595d58e436fb11f88540b97d31ea72c71f",
+    "sha256": "ccc82bd4671751f1c9e47b54d7c58aea6254ee95747d6791689767c59cee817b"
+  },
+  "source_digest": "ccc82bd4671751f1c9e47b54d7c58aea6254ee95747d6791689767c59cee817b",
+  "sources": {
+    "README.md": {
+      "sha256": "ccc82bd4671751f1c9e47b54d7c58aea6254ee95747d6791689767c59cee817b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset PowerSeries\n\ndef HannaA352700.weight (m : ℕ) : ℕ :=\n  Nat.choose ((m + 1) * (2 * m + 1)) m / (2 * m + 1)\n\nnoncomputable def HannaA352700.catalanZ : PowerSeries ℤ :=\n  PowerSeries.catalanSeries.map (Nat.castRingHom ℤ)\n\nnoncomputable def HannaA352700.catalanInvZ : PowerSeries ℤ :=\n  PowerSeries.invOfUnit HannaA352700.catalanZ 1\n\nnoncomputable def HannaA352700.coeffA (n : ℕ) : ℤ :=\n  ∑ m ∈ range (n + 1),\n    (HannaA352700.weight m : ℤ) *\n      coeff (n - m) (HannaA352700.catalanInvZ ^ (m * (2 * m + 1) + 1))\n\nnoncomputable def HannaA352700.seriesA : PowerSeries ℤ :=\n  PowerSeries.mk HannaA352700.coeffA\n\nnoncomputable def HannaA352700.seriesMod (p : ℕ) : PowerSeries (ZMod p) :=\n  HannaA352700.seriesA.map (Int.castRingHom (ZMod p))\n\nnoncomputable def HannaA352700.catalanMod (p : ℕ) : PowerSeries (ZMod p) :=\n  HannaA352700.catalanZ.map (Int.castRingHom (ZMod p))\n\ndef HannaA352700.raneyTerm (n : ℕ) : ℕ :=\n  if n < 2 then 0 else (3 * Nat.choose (2 * n - 1) (n - 2)) / (2 * n - 1)\n\ndef wishpool_target_prop : Prop :=\n  (HannaA352700.seriesMod 3 ^ 3 = (HannaA352700.seriesMod 3).subst (X ^ 3)) ∧\n  (HannaA352700.seriesMod 3 = HannaA352700.catalanMod 3 + X ^ 2 * HannaA352700.catalanMod 3 ^ 3 ∧\n    HannaA352700.catalanMod 3 + X ^ 2 * HannaA352700.catalanMod 3 ^ 3 =\n      (2 - X) * HannaA352700.catalanMod 3 - 1) ∧\n  (HannaA352700.seriesMod 2 = HannaA352700.catalanMod 2) ∧\n  (∀ n : ℕ, Int.ModEq 3 (HannaA352700.coeffA n)\n    (((Nat.choose (2 * n + 1) n / (2 * n + 1) : ℕ) : ℤ) + (HannaA352700.raneyTerm n : ℤ))) ∧\n  (∀ n : ℕ, 1 ≤ n → Int.ModEq 3 (HannaA352700.coeffA n)\n    (2 * (catalan n : ℤ) - (catalan (n - 1) : ℤ))) ∧\n  (∀ n : ℕ, Int.ModEq 2 (HannaA352700.coeffA n) (catalan n : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "c039a7c50460c58e620167121fd42df75e3846358bb99df01bc0eac563309f6e"
+  },
+  "target_id": "proposition"
+}
